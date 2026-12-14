@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Склад{% endblock %}
+
+{% block content %}
+    <div class="products">
+
+        {% for tovar in post %}
+        <div class="product-card">
+            <h3>{{ tovar.name }}</h3>
+            <span class="somon-int">Стоимость: {{ tovar.price }} <span class="somon-text">с</span><span>Количество: {{ tovar.count }}</span>
+        </div>
+        {% endfor  %}
+    </div>
+    
+    {% endblock %}

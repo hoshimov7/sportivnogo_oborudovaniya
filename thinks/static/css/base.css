@@ -1,0 +1,45 @@
+body {
+    background-color: aliceblue;
+    margin: o;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.content {
+    margin: 50px;
+    padding: 70px;
+    border: 2px solid black;
+}
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.product-card{
+
+    background-color: white;
+    padding: 24px;
+    border-radius: 24px;
+    border: 2px solid;
+    h3 {
+        margin-left: 10px;
+        
+    }
+  
+    span {
+        margin: 10px;
+        border: 2px solid rgb(33, 33, 21);
+        border: 12px;
+    }
+    .somon-int{
+        padding: 2px;
+        margin-right: 0px;
+        padding-right: opx;
+
+    }
+    .somon-text{
+        padding-left: 0px;
+        margin-left: 0px;
+        color: red;
+
+    }
+}
