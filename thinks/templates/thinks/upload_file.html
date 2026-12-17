@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %} Загрузка файла {% endblock %}
+
+{% block content %}
+    <h2>Warehouse malumot yuklash</h2>
+    <form  method="POST" enctype="multipart/form-data" >
+        {% csrf_token %}
+        <input type="file" name="file"  accept=".txt" required >
+        <button type="submit" >ADD DATABASE</button>
+
+    </form>
+{% endblock %}
+
+
