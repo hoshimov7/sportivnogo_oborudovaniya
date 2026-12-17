@@ -1,22 +1,51 @@
+
 {% load static %}
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %} {% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'css/base.css' %}" >
+
+    <title>{% block title %}Sport Warehouse{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+    {% block extra_css %}{% endblock %}
 </head>
+
 <body>
 
+    <header class="header">
 
-    <div class="content">
+        <a href="{% url 'warehouse' %}" class="logo">
+            <span class="logo-icon">⚽</span>
+            <span>Sport<span class="logo-light">Warehouse</span></span>
+        </a>
+
+        <nav class="navigation">
+
+            <a href="{% url 'warehouse' %}"
+               class="{% if request.resolver_match.url_name == 'warehouse' %}active{% endif %}">
+                <span>📦</span> Склад
+            </a>
+
+            <a href="{% url 'upload_file' %}"
+               class="{% if request.resolver_match.url_name == 'upload_file' %}active{% endif %}">
+                <span>📤</span> Upload file
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main class="content">
 
         {% block content %}
-        
         {% endblock %}
-    </div>
-        
+
+    </main>
+
 </body>
 </html>

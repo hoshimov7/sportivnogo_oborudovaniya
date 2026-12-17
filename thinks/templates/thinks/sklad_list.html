@@ -1,17 +1,64 @@
+
 {% extends 'base.html' %}
 
 {% block title %}Склад{% endblock %}
 
 {% block content %}
-    <h1>Список спортивного оборудования</h1>
+
+<div class="warehouse">
+
+    <div class="warehouse-header">
+        <div>
+            <h1>Спортивное оборудование</h1>
+            <p>Список товаров на складе</p>
+        </div>
+
+        <a href="{% url 'upload_file' %}" class="upload-btn">
+            + Загрузить товары
+        </a>
+    </div>
+
     <div class="products">
 
         {% for tovar in post %}
+
         <div class="product-card">
+
+            <div class="product-icon">
+                
+            </div>
+
             <h3>{{ tovar.name }}</h3>
-            <span class="somon-int">Стоимость: {{ tovar.price }} <span class="somon-text">с</span><span>Количество: {{ tovar.count }}</span>
+
+            <div class="product-info">
+                <div class="info-item">
+                    <span>Стоимость</span>
+                    <strong>{{ tovar.price }} с</strong>
+                </div>
+
+                <div class="info-item">
+                    <span>Количество</span>
+                    <strong>{{ tovar.count }} шт.</strong>
+                </div>
+            </div>
+
+            <div class="product-code">
+                Код: {{ tovar.code_obo }}
+            </div>
+
         </div>
-        {% endfor  %}
+
+        {% empty %}
+
+        <div class="empty">
+            <h3>Товары не найдены</h3>
+            <p>На складе пока нет оборудования.</p>
+        </div>
+
+        {% endfor %}
+
     </div>
-    
-    {% endblock %}
+
+</div>
+
+{% endblock %}
